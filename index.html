@@ -31,6 +31,7 @@ const DATA = {
   label: "Gratis · Bisa dari HP · Bahasa Indonesia",
   deskripsi: "Buat prompt siap pakai untuk gambar, slide, suara, dan video. Isi kebutuhan Anda, salin hasilnya, lalu tempel ke aplikasi AI favorit.",
   tombolUtama: "Coba Buat Prompt Sekarang",
+  jedaTayangan: 4000,   // lama tiap gambar tampil, dalam milidetik (4000 = 4 detik)
 
   // ---------- MENU ALAT ----------
   alat: [
@@ -124,6 +125,14 @@ h1 span{color:var(--ungu)}
 .lead{margin:0;font-size:18px;line-height:1.6;color:var(--abu);max-width:540px}
 .ilustrasi{flex:1 1 400px;min-width:0;max-width:480px;margin:0 auto}
 .ilustrasi svg{width:100%;height:auto;display:block}
+.panggung{display:grid}
+.slaid{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.slaid.aktif{opacity:1;visibility:visible}
+.slaid figcaption{font-size:15px;color:var(--abu);text-align:center;font-weight:500}
+.titik{display:flex;justify-content:center;gap:4px;padding-top:10px}
+.titik button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.titik button span{width:10px;height:10px;border-radius:999px;background:#DCD7F0;transition:width .3s,background .3s}
+.titik button[aria-current="true"] span{width:26px;background:var(--ungu)}
 .mengapung{animation:apung 6s ease-in-out infinite}
 .m2{animation-delay:-1.5s}.m3{animation-delay:-3s}.m4{animation-delay:-4.5s}.m5{animation-delay:-2.2s}
 @keyframes apung{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -185,8 +194,10 @@ footer p{margin:0;color:#E6E0FF;max-width:560px}
         <p class="lead" id="deskripsi"></p>
         <div><a class="btn btn-utama" href="#alat" id="tombolUtama"></a></div>
       </div>
-      <div class="ilustrasi">
-        <svg viewBox="0 0 480 440" role="img" aria-label="Ilustrasi HP yang menyusun prompt AI untuk gambar, slide, suara, dan video" xmlns="http://www.w3.org/2000/svg">
+      <div class="ilustrasi" id="tayangan" aria-roledescription="carousel" aria-label="Contoh hasil prompt Saynoo">
+        <div class="panggung">
+          <figure class="slaid aktif">
+            <svg viewBox="0 0 480 440" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="lyr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F1FF"/></linearGradient>
           </defs>
@@ -268,6 +279,98 @@ footer p{margin:0;color:#E6E0FF;max-width:560px}
             <path class="kilau" d="M300 392l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#C2264E"/>
           </g>
         </svg>
+            <figcaption>Satu tempat untuk prompt gambar, slide, suara &amp; video</figcaption>
+          </figure>
+          <figure class="slaid">
+            <svg viewBox="0 0 480 440" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="240" cy="220" r="190" fill="#E6F0FF"/>
+              <g class="mengapung">
+                <rect x="120" y="60" width="240" height="300" rx="16" fill="#FFFFFF" stroke="#CFE0FB" stroke-width="3"/>
+                <rect x="140" y="80" width="200" height="120" rx="10" fill="#1D5FD6"/>
+                <circle cx="300" cy="112" r="16" fill="#F7B955"/>
+                <path d="M140 200l50-46 34 28 30-22 86 40z" fill="#164BA8"/>
+                <path d="M140 200l50-46 34 28 30-22 86 40v0H140z" fill="#FFFFFF" opacity=".18"/>
+                <rect x="140" y="218" width="150" height="14" rx="7" fill="#1A1530"/>
+                <rect x="140" y="242" width="110" height="9" rx="4.5" fill="#C9C4DE"/>
+                <g>
+                  <rect x="140" y="266" width="60" height="70" rx="10" fill="#E6F0FF"/><rect x="210" y="266" width="60" height="70" rx="10" fill="#E3F6EC"/><rect x="280" y="266" width="60" height="70" rx="10" fill="#FFF1DC"/>
+                  <rect x="155" y="300" width="10" height="24" rx="3" fill="#1D5FD6"/><rect x="170" y="290" width="10" height="34" rx="3" fill="#1D5FD6"/>
+                  <circle cx="240" cy="301" r="18" fill="none" stroke="#14804A" stroke-width="8" stroke-dasharray="70 120"/>
+                  <path d="M292 318l12-14 10 8 14-18" stroke="#B25E00" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <g class="mengapung m2"><rect x="44" y="96" width="92" height="44" rx="22" fill="#FFFFFF" stroke="#CFE0FB" stroke-width="2"/><rect x="62" y="112" width="56" height="12" rx="6" fill="#1D5FD6"/></g>
+              <g class="mengapung m4"><rect x="348" y="300" width="96" height="44" rx="22" fill="#1D5FD6"/><path d="M372 322l6 6 12-12" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="398" y="317" width="30" height="10" rx="5" fill="#FFFFFF" opacity=".85"/></g>
+              <path class="kilau" d="M380 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#1D5FD6"/>
+              <path class="kilau k2" d="M86 330l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F7B955"/>
+            </svg>
+            <figcaption><b style="color:#164BA8">Gambar</b> · infografis &amp; poster media ajar</figcaption>
+          </figure>
+          <figure class="slaid">
+            <svg viewBox="0 0 480 440" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="240" cy="220" r="190" fill="#E3F6EC"/>
+              <g class="mengapung">
+                <rect x="70" y="84" width="340" height="210" rx="16" fill="#1A1530"/>
+                <rect x="82" y="96" width="316" height="186" rx="10" fill="#FFFFFF"/>
+                <rect x="104" y="116" width="150" height="16" rx="8" fill="#1A1530"/>
+                <rect x="104" y="142" width="100" height="9" rx="4.5" fill="#C9C4DE"/>
+                <g fill="#14804A"><circle cx="110" cy="176" r="5"/><circle cx="110" cy="202" r="5"/><circle cx="110" cy="228" r="5"/></g>
+                <g fill="#DCD7F0"><rect x="124" y="171" width="96" height="9" rx="4.5"/><rect x="124" y="197" width="80" height="9" rx="4.5"/><rect x="124" y="223" width="90" height="9" rx="4.5"/></g>
+                <rect x="250" y="160" width="126" height="100" rx="10" fill="#F3FBF6"/>
+                <rect x="266" y="222" width="18" height="26" rx="3" fill="#C6EBD5"/><rect x="292" y="204" width="18" height="44" rx="3" fill="#6FC49A"/><rect x="318" y="184" width="18" height="64" rx="3" fill="#14804A"/><rect x="344" y="196" width="18" height="52" rx="3" fill="#6FC49A"/>
+                <rect x="232" y="294" width="16" height="34" fill="#1A1530"/><rect x="190" y="326" width="100" height="10" rx="5" fill="#1A1530"/>
+              </g>
+              <g class="mengapung m3"><rect x="350" y="40" width="80" height="56" rx="12" fill="#FFFFFF" stroke="#C6EBD5" stroke-width="2"/><rect x="364" y="54" width="52" height="8" rx="4" fill="#14804A"/><rect x="364" y="70" width="34" height="8" rx="4" fill="#C6EBD5"/></g>
+              <g class="mengapung m5"><rect x="44" y="318" width="80" height="56" rx="12" fill="#FFFFFF" stroke="#C6EBD5" stroke-width="2"/><rect x="58" y="332" width="52" height="8" rx="4" fill="#14804A"/><rect x="58" y="348" width="34" height="8" rx="4" fill="#C6EBD5"/></g>
+              <path class="kilau" d="M430 300l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#14804A"/>
+              <path class="kilau k3" d="M60 110l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F7B955"/>
+            </svg>
+            <figcaption><b style="color:#106B3D">Slide</b> · kerangka presentasi yang runtut</figcaption>
+          </figure>
+          <figure class="slaid">
+            <svg viewBox="0 0 480 440" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="240" cy="220" r="190" fill="#FFF1DC"/>
+              <circle cx="240" cy="200" r="120" fill="none" stroke="#F7DDB5" stroke-width="3" stroke-dasharray="6 10"/>
+              <g class="mengapung">
+                <rect x="206" y="94" width="68" height="130" rx="34" fill="#B25E00"/>
+                <g stroke="#FFFFFF" stroke-width="3" opacity=".5" stroke-linecap="round"><path d="M222 124h36M222 144h36M222 164h36"/></g>
+                <path d="M176 186a64 64 0 0 0 128 0" stroke="#B25E00" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <path d="M240 250v36M206 292h68" stroke="#B25E00" stroke-width="10" stroke-linecap="round"/>
+              </g>
+              <g fill="#F7B955" class="mengapung m3">
+                <rect x="70" y="190" width="10" height="24" rx="5"/><rect x="88" y="174" width="10" height="56" rx="5"/><rect x="106" y="160" width="10" height="84" rx="5"/><rect x="124" y="180" width="10" height="44" rx="5"/>
+                <rect x="346" y="180" width="10" height="44" rx="5"/><rect x="364" y="160" width="10" height="84" rx="5"/><rect x="382" y="174" width="10" height="56" rx="5"/><rect x="400" y="190" width="10" height="24" rx="5"/>
+              </g>
+              <g class="mengapung m4"><rect x="140" y="336" width="200" height="50" rx="25" fill="#FFFFFF" stroke="#F7DDB5" stroke-width="2"/><circle cx="168" cy="361" r="14" fill="#B25E00"/><path d="M164 354l12 7-12 7z" fill="#FFFFFF"/><rect x="192" y="357" width="124" height="8" rx="4" fill="#F7DDB5"/><rect x="192" y="357" width="58" height="8" rx="4" fill="#B25E00"/></g>
+              <path class="kilau" d="M400 90l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#B25E00"/>
+            </svg>
+            <figcaption><b style="color:#8F4B00">Suara</b> · naskah narasi &amp; voice over</figcaption>
+          </figure>
+          <figure class="slaid">
+            <svg viewBox="0 0 480 440" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="240" cy="220" r="190" fill="#FFE6EC"/>
+              <g class="mengapung">
+                <rect x="80" y="96" width="320" height="200" rx="18" fill="#1A1530"/>
+                <rect x="92" y="108" width="296" height="160" rx="10" fill="#C2264E"/>
+                <circle cx="150" cy="150" r="18" fill="#F7B955"/>
+                <path d="M92 268l70-60 50 40 46-34 130 54z" fill="#A31D40"/>
+                <circle cx="240" cy="188" r="32" fill="#FFFFFF"/>
+                <path d="M230 172l26 16-26 16z" fill="#C2264E"/>
+                <rect x="104" y="278" width="272" height="6" rx="3" fill="#3B3460"/><rect x="104" y="278" width="110" height="6" rx="3" fill="#F8CCD7"/><circle cx="214" cy="281" r="7" fill="#FFFFFF"/>
+              </g>
+              <g class="mengapung m2">
+                <rect x="50" y="318" width="70" height="56" rx="8" fill="#FFFFFF" stroke="#F8CCD7" stroke-width="2"/><rect x="128" y="318" width="70" height="56" rx="8" fill="#FFFFFF" stroke="#F8CCD7" stroke-width="2"/><rect x="206" y="318" width="70" height="56" rx="8" fill="#FFFFFF" stroke="#F8CCD7" stroke-width="2"/>
+                <rect x="58" y="326" width="54" height="30" rx="4" fill="#FFE6EC"/><rect x="136" y="326" width="54" height="30" rx="4" fill="#F8CCD7"/><rect x="214" y="326" width="54" height="30" rx="4" fill="#FFE6EC"/>
+                <g fill="#A31D40" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700"><text x="58" y="368">1</text><text x="136" y="368">2</text><text x="214" y="368">3</text></g>
+              </g>
+              <g class="mengapung m5"><rect x="330" y="40" width="96" height="44" rx="22" fill="#C2264E"/><circle cx="352" cy="62" r="7" fill="#FFFFFF"/><rect x="366" y="57" width="44" height="10" rx="5" fill="#FFFFFF" opacity=".85"/></g>
+              <path class="kilau" d="M420 330l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#C2264E"/>
+              <path class="kilau k2" d="M64 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F7B955"/>
+            </svg>
+            <figcaption><b style="color:#A31D40">Video</b> · konsep &amp; naskah video pendek</figcaption>
+          </figure>
+        </div>
+        <div class="titik" role="group" aria-label="Pilih gambar"></div>
       </div>
     </section>
   </div>
@@ -396,6 +499,22 @@ isi("penutupJudul", DATA.penutupJudul); isi("penutupIsi", DATA.penutupIsi);
 const tp = document.getElementById("tombolPenutup");
 if (DATA.tombolPenutup && DATA.tombolPenutup.link) { tp.href = DATA.tombolPenutup.link; tp.textContent = DATA.tombolPenutup.teks; } else { tp.remove(); }
 isi("alamatSitus", [DATA.alamatSitus, ...DATA.kontak.filter(k => k.jenis === "tiktok" || k.jenis === "instagram").map(k => (k.jenis === "tiktok" ? "TikTok " : "Instagram ") + k.teks)].join(" · "));
+
+/* Tayangan gambar berganti */
+(function(){
+  const wadah=document.getElementById("tayangan"); if(!wadah) return;
+  const slaid=[...wadah.querySelectorAll(".slaid")], titik=wadah.querySelector(".titik");
+  let i=0, jeda=false;
+  const tampil=n=>{ i=(n+slaid.length)%slaid.length;
+    slaid.forEach((s,k)=>{s.classList.toggle("aktif",k===i); s.setAttribute("aria-hidden",k!==i);});
+    [...titik.children].forEach((t,k)=>t.setAttribute("aria-current",k===i));};
+  slaid.forEach((s,k)=>{const b=document.createElement("button"); b.type="button";
+    b.setAttribute("aria-label","Gambar "+(k+1)); b.innerHTML="<span></span>";
+    b.onclick=()=>tampil(k); titik.appendChild(b);});
+  tampil(0);
+  wadah.addEventListener("mouseenter",()=>jeda=true); wadah.addEventListener("mouseleave",()=>jeda=false);
+  setInterval(()=>{ if(!jeda && !document.hidden) tampil(i+1); }, DATA.jedaTayangan || 4000);
+})();
 </script>
 </body>
 </html>
